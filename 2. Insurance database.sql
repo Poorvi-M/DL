@@ -95,24 +95,21 @@ SELECT * FROM participated;
 -- QUESTION 1:
 -- Find the total number of people who owned a car involved in accidents in 2021.
 
-SELECT COUNT(driver_id)
-FROM participated p, accident a
-WHERE p.report_no = a.report_no
-AND a.accident_date LIKE "2021%";
+SELECT COUNT(DISTINCT o.driver_id)
+FROM owns o
+JOIN participated p ON o.reg_no = p.reg_no
+JOIN accident a ON p.report_no = a.report_no
+WHERE YEAR(a.accident_date) = 2021;
 
 
 -- QUESTION 2:
 -- Find the number of accidents in which cars belonging to Smith were involved.
 
-SELECT COUNT(DISTINCT a.report_no)
-FROM accident a
-WHERE EXISTS (
-    SELECT *
-    FROM person p, participated ptd
-    WHERE p.driver_id = ptd.driver_id
-    AND p.driver_name = "Smith"
-    AND a.report_no = ptd.report_no
-);
+SELECT COUNT(DISTINCT ptd.report_no)
+FROM person p
+JOIN owns o ON p.driver_id = o.driver_id
+JOIN participated ptd ON o.reg_no = ptd.reg_no
+WHERE p.driver_name = 'Smith';
 
 
 -- QUESTION 3:
@@ -122,7 +119,7 @@ INSERT INTO accident VALUES
 (45562, "2024-04-05", "Mandya");
 
 INSERT INTO participated VALUES
-("D222", "KA-21-BD-4728", 45562, 50000);
+("D222", "KA-09-MA-1234", 45562, 50000);
 
 SELECT * FROM accident;
 SELECT * FROM participated;
@@ -186,7 +183,7 @@ BEGIN
     FROM accident
     WHERE report_no = NEW.report_no;
 
-    SELECT COUNT(*)
+    SELECT COUNT(DISTINCT p.report_no)
     INTO accident_count
     FROM participated p
     JOIN accident a ON p.report_no = a.report_no
@@ -195,7 +192,8 @@ BEGIN
 
     IF accident_count >= 2 THEN
         SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Driver has already participated in 2 accidents in this year';
+        SET MESSAGE_TEXT =
+        'Driver has already participated in 2 accidents in this year';
     END IF;
 END;//
 
