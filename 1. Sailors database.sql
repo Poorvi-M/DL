@@ -99,7 +99,14 @@ WHERE NOT EXISTS (
     AND b.bname LIKE "%storm%"
 )
 ORDER BY s.sname ASC;
-
+--Or do this
+SELECT DISTINCT s.sname
+FROM Sailors s
+LEFT JOIN reserves r ON s.sid = r.sid
+LEFT JOIN Boat b ON r.bid = b.bid
+                 AND b.bname LIKE '%storm%'
+WHERE b.bid IS NULL
+ORDER BY s.sname ASC;
 
 -- QUESTION 4:
 -- Find the names of sailors who have reserved all boats.
