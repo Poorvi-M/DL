@@ -1,9 +1,9 @@
 
 -- PROGRAM 3: ORDER PROCESSING DATABASE
 
-DROP DATABASE IF EXISTS order_processing_187;
-CREATE DATABASE order_processing_187;
-USE order_processing_187;
+DROP DATABASE IF EXISTS order_processing_105;
+CREATE DATABASE order_processing_105;
+USE order_processing_105;
 
 -- TABLE CREATION
 
@@ -135,12 +135,10 @@ GROUP BY c.cname;
 -- QUESTION 4:
 -- Delete all orders for customer named Kumar.
 
-DELETE FROM Orders
-WHERE cust_id = (
-    SELECT cust_id
-    FROM Customers
-    WHERE cname LIKE "%Kumar%"
-);
+DELETE o
+FROM Orders o
+JOIN Customers c ON o.cust_id = c.cust_id
+WHERE c.cname LIKE '%Kumar%';
 
 SELECT * FROM Orders;
 SELECT * FROM OrderItems;
@@ -150,8 +148,12 @@ SELECT * FROM Shipments;
 -- QUESTION 5:
 -- Find the item with the maximum unit price.
 
-SELECT MAX(unitprice)
-FROM Items;
+SELECT item_id, unitprice
+FROM Items
+WHERE unitprice = (
+    SELECT MAX(unitprice)
+    FROM Items
+);
 
 
 -- QUESTION 6:
@@ -167,10 +169,11 @@ AFTER INSERT ON OrderItems
 FOR EACH ROW
 BEGIN
     UPDATE Orders
-    SET order_amt = NEW.qty * (
-        SELECT unitprice
-        FROM Items
-        WHERE item_id = NEW.item_id
+    SET order_amt = (
+        SELECT SUM(oi.qty * i.unitprice)
+        FROM OrderItems oi
+        JOIN Items i ON oi.item_id = i.item_id
+        WHERE oi.order_id = NEW.order_id
     )
     WHERE order_id = NEW.order_id;
 END$$
