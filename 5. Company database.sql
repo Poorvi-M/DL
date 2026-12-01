@@ -1,9 +1,9 @@
 
 -- PROGRAM 5: COMPANY DATABASE
 
-DROP DATABASE IF EXISTS company_187;
-CREATE DATABASE company_187;
-USE company_187;
+DROP DATABASE IF EXISTS company_105;
+CREATE DATABASE company_105;
+USE company_105;
 
 -- TABLE CREATION
 
@@ -148,15 +148,14 @@ WHERE d.dname = "Accounts";
 
 SELECT e.ssn, e.name, e.d_no
 FROM Employee e
-WHERE NOT EXISTS (
-    SELECT p.p_no
-    FROM Project p
-    WHERE p.d_no = 1
-    AND p.p_no NOT IN (
-        SELECT w.p_no
-        FROM WorksOn w
-        WHERE w.ssn = e.ssn
-    )
+JOIN WorksOn w ON e.ssn = w.ssn
+JOIN Project p ON w.p_no = p.p_no
+WHERE p.d_no = 1
+GROUP BY e.ssn, e.name, e.d_no
+HAVING COUNT(DISTINCT p.p_no) = (
+    SELECT COUNT(*)
+    FROM Project
+    WHERE d_no = 1
 );
 
 
