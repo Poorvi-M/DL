@@ -1,11 +1,9 @@
 
--- PROGRAM 4: ENROLLMENT DATABASE
 
 DROP DATABASE IF EXISTS enrollment_187;
 CREATE DATABASE enrollment_187;
 USE enrollment_187;
 
--- TABLE CREATION
 
 CREATE TABLE Student (
     regno VARCHAR(13) PRIMARY KEY,
@@ -45,8 +43,6 @@ CREATE TABLE BookAdoption (
     FOREIGN KEY (course) REFERENCES Course(course) ON DELETE CASCADE
 );
 
--- INSERT DATA
-
 INSERT INTO Student VALUES
 ("01HF235", "Student_1", "CSE", "2001-05-15"),
 ("01HF354", "Student_2", "Literature", "2002-06-10"),
@@ -82,7 +78,7 @@ INSERT INTO BookAdoption VALUES
 (004, 3, 278345),
 (001, 6, 426784);
 
--- DISPLAY TABLES
+
 
 SELECT * FROM Student;
 SELECT * FROM Course;
@@ -91,8 +87,7 @@ SELECT * FROM TextBook;
 SELECT * FROM BookAdoption;
 
 
--- QUESTION 1:
--- Demonstrate adding a new textbook and adopting it for a course.
+
 
 INSERT INTO TextBook VALUES
 (123456, "Chandan The Autobiography", "Pearson", "Chandan");
@@ -104,9 +99,6 @@ SELECT * FROM TextBook;
 SELECT * FROM BookAdoption;
 
 
--- QUESTION 2:
--- List textbooks (Course#, ISBN, title) in alphabetical order
--- for courses offered by CS department that use more than 2 books.
 
 SELECT c.course, t.bookIsbn, t.book_title
 FROM Course c, BookAdoption ba, TextBook t
@@ -120,9 +112,6 @@ AND 2 < (
 )
 ORDER BY t.book_title;
 
-
--- QUESTION 3:
--- List departments whose adopted books are all published by Pearson.
 
 SELECT DISTINCT c.dept
 FROM Course c
@@ -142,9 +131,6 @@ AND c.dept NOT IN (
 );
 
 
--- QUESTION 4:
--- List students who scored the maximum marks in DBMS course.
-
 SELECT name
 FROM Student s, Enroll e, Course c
 WHERE s.regno = e.regno
@@ -158,8 +144,6 @@ AND e.marks IN (
 );
 
 
--- QUESTION 5:
--- Create a view displaying courses opted by a student and their marks.
 
 CREATE VIEW CoursesOptedByStudent AS
 SELECT c.cname, e.marks
@@ -170,8 +154,6 @@ AND e.regno = "01HF235";
 SELECT * FROM CoursesOptedByStudent;
 
 
--- QUESTION 6:
--- Create a trigger preventing enrollment when marks are below 40.
 
 DROP TRIGGER IF EXISTS PreventEnrollment;
 
