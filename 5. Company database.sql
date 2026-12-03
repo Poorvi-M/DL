@@ -146,16 +146,18 @@ WHERE d.dname = "Accounts";
 -- Retrieve the names of employees working on all projects
 -- controlled by department 1.
 
-SELECT e.ssn, e.name, e.d_no
+SELECT e.name
 FROM Employee e
-JOIN WorksOn w ON e.ssn = w.ssn
-JOIN Project p ON w.p_no = p.p_no
-WHERE p.d_no = 1
-GROUP BY e.ssn, e.name, e.d_no
-HAVING COUNT(DISTINCT p.p_no) = (
-    SELECT COUNT(*)
-    FROM Project
-    WHERE d_no = 1
+WHERE NOT EXISTS (
+    SELECT *
+    FROM Project p
+    WHERE p.d_no = 5
+    AND NOT EXISTS (
+        SELECT *
+        FROM WorksOn w
+        WHERE w.ssn = e.ssn
+        AND w.p_no = p.p_no
+    )
 );
 
 
