@@ -1,11 +1,11 @@
 
--- PROGRAM 3: ORDER PROCESSING DATABASE
+
 
 DROP DATABASE IF EXISTS order_processing_105;
 CREATE DATABASE order_processing_105;
 USE order_processing_105;
 
--- TABLE CREATION
+
 
 CREATE TABLE Customers (
     cust_id INT PRIMARY KEY,
@@ -47,7 +47,7 @@ CREATE TABLE Shipments (
     FOREIGN KEY (warehouse_id) REFERENCES Warehouses(warehouse_id) ON DELETE CASCADE
 );
 
--- INSERT DATA
+
 
 INSERT INTO Customers VALUES
 (0001, "Customer_1", "Mysuru"),
@@ -91,7 +91,7 @@ INSERT INTO Shipments VALUES
 (004, 0003, "2019-05-16"),
 (005, 0005, "2020-12-23");
 
--- DISPLAY TABLES
+
 
 SELECT * FROM Customers;
 SELECT * FROM Orders;
@@ -101,17 +101,13 @@ SELECT * FROM Warehouses;
 SELECT * FROM Shipments;
 
 
--- QUESTION 1:
--- List Order# and Ship_date for all orders shipped from warehouse 0001.
+
 
 SELECT order_id, ship_date
 FROM Shipments
 WHERE warehouse_id = 0001;
 
 
--- QUESTION 2:
--- List warehouse information supplying orders to customer Kumar,
--- displaying Order# and Warehouse#.
 
 SELECT s.order_id, s.warehouse_id
 FROM Shipments s
@@ -119,10 +115,6 @@ JOIN Orders o ON s.order_id = o.order_id
 JOIN Customers c ON o.cust_id = c.cust_id
 WHERE c.cname LIKE "%Kumar%";
 
-
--- QUESTION 3:
--- List customer name, number of orders and average order amount
--- using aggregate functions.
 
 SELECT c.cname,
        COUNT(*) AS no_of_orders,
@@ -132,8 +124,7 @@ JOIN Orders o ON c.cust_id = o.cust_id
 GROUP BY c.cname;
 
 
--- QUESTION 4:
--- Delete all orders for customer named Kumar.
+
 
 DELETE o
 FROM Orders o
@@ -145,8 +136,7 @@ SELECT * FROM OrderItems;
 SELECT * FROM Shipments;
 
 
--- QUESTION 5:
--- Find the item with the maximum unit price.
+
 
 SELECT item_id, unitprice
 FROM Items
@@ -156,9 +146,6 @@ WHERE unitprice = (
 );
 
 
--- QUESTION 6:
--- Create a trigger to update order amount based on
--- quantity and unit price when a new OrderItem is inserted.
 
 DROP TRIGGER IF EXISTS UpdateOrderAmt;
 
@@ -180,7 +167,7 @@ END$$
 
 DELIMITER ;
 
--- Insert a new order and its corresponding order item.
+
 
 INSERT INTO Orders VALUES
 (006, "2020-12-23", 0004, 1200);
@@ -192,9 +179,6 @@ SELECT * FROM Orders;
 SELECT * FROM OrderItems;
 
 
--- QUESTION 7:
--- Create a view displaying OrderID and shipment date
--- for all orders shipped from warehouse 5.
 
 CREATE VIEW ShipmentDatesFromWarehouse5 AS
 SELECT order_id, ship_date
