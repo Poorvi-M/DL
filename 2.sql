@@ -1,11 +1,11 @@
 
--- PROGRAM 2: INSURANCE DATABASE
+
 
 DROP DATABASE IF EXISTS insurance_105;
 CREATE DATABASE insurance_105;
 USE insurance_105;
 
--- TABLE CREATION
+
 
 CREATE TABLE person (
     driver_id VARCHAR(255) NOT NULL,
@@ -45,7 +45,7 @@ CREATE TABLE participated (
     FOREIGN KEY (report_no) REFERENCES accident(report_no)
 );
 
--- INSERT DATA
+
 
 INSERT INTO person VALUES
 ("D111", "Driver_1", "Kuvempunagar, Mysuru"),
@@ -92,8 +92,7 @@ SELECT * FROM owns;
 SELECT * FROM participated;
 
 
--- QUESTION 1:
--- Find the total number of people who owned a car involved in accidents in 2021.
+
 
 SELECT COUNT(DISTINCT o.driver_id)
 FROM owns o
@@ -102,8 +101,6 @@ JOIN accident a ON p.report_no = a.report_no
 WHERE YEAR(a.accident_date) = 2021;
 
 
--- QUESTION 2:
--- Find the number of accidents in which cars belonging to Smith were involved.
 
 SELECT COUNT(DISTINCT ptd.report_no)
 FROM person p
@@ -112,8 +109,6 @@ JOIN participated ptd ON o.reg_no = ptd.reg_no
 WHERE p.driver_name = 'Smith';
 
 
--- QUESTION 3:
--- Add a new accident and record the car's participation.
 
 INSERT INTO accident VALUES
 (45562, "2024-04-05", "Mandya");
@@ -125,8 +120,7 @@ SELECT * FROM accident;
 SELECT * FROM participated;
 
 
--- QUESTION 4:
--- Delete the Mazda car belonging to Smith.
+
 
 DELETE c
 FROM car c
@@ -140,9 +134,6 @@ SELECT * FROM owns;
 SELECT * FROM participated;
 
 
--- QUESTION 5:
--- Update the damage amount for car KA-09-MA-1234
--- in report number 65738 to 10000.
 
 UPDATE participated
 SET damage_amount = 10000
@@ -152,8 +143,7 @@ AND reg_no = "KA-09-MA-1234";
 SELECT * FROM participated;
 
 
--- QUESTION 6:
--- Create a view displaying the model and year of cars involved in accidents.
+
 
 CREATE VIEW CarsInAccident AS
 SELECT DISTINCT model, c_year
@@ -163,9 +153,7 @@ WHERE c.reg_no = p.reg_no;
 SELECT * FROM CarsInAccident;
 
 
--- QUESTION 7:
--- Create a trigger to prevent a driver from participating
--- in more than 2 accidents in a given year.
+
 
 DROP TRIGGER IF EXISTS PreventParticipation;
 
